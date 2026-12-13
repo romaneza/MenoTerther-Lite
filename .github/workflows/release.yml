@@ -5,7 +5,7 @@ name: Release (GitHub Releases)
 on:
   workflow_dispatch:
   push:
-    branches: ["main", "claude/project-thread-q9338u"]
+    branches: ["main"]
     paths: ["RELEASE_NOTES.md"]
 
 permissions:
