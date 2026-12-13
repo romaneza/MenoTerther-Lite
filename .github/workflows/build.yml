@@ -2,6 +2,7 @@ name: MenoTether lite (macOS + Windows)
 
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     tags: ["v*"]
     branches: ["**"]
