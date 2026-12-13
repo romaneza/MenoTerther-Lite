@@ -1,0 +1,5 @@
+# Build for macOS 10.15 Catalina regardless of the macOS version used to build.
+# Without this, C code compiled by build scripts (e.g. `ring`) targets the build Mac's
+# own macOS version, and the app may refuse to start on older systems.
+[env]
+MACOSX_DEPLOYMENT_TARGET = "10.15"

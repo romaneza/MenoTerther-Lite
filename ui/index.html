@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MenoTether lite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Meno<span>Tether</span> <small class="lite">lite</small></div>
+
+    <div class="server">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Tether mati</span>
+    </div>
+
+    <div id="connInfo" class="conn" title="Kamera yang sedang terhubung"></div>
+
+    <div id="cameraPill" class="pill hidden">Kamera terhubung</div>
+
+    <div class="spacer"></div>
+
+    <label class="toggle" title="Langsung tampilkan foto terbaru (Spasi)">
+      <input type="checkbox" id="autoAdvance" checked />
+      <span>Ikuti foto terbaru</span>
+    </label>
+    <button id="btnFolder" class="btn ghost" title="Buka folder foto">Folder</button>
+    <button id="btnSettings" class="btn ghost">Pengaturan</button>
+    <button id="btnServer" class="btn primary">Mulai tether</button>
+  </header>
+
+  <main class="main">
+    <section id="viewer" class="viewer">
+      <img id="mainImg" alt="" draggable="false" />
+      <div id="empty" class="empty">
+        <h1 id="emptyTitle">Menunggu kamera di kabel USB…</h1>
+        <p>Cara pakai:</p>
+        <table id="emptyTable" class="kv steps"></table>
+        <p class="muted">Foto tetap tersimpan di kartu memori kamera; aplikasi ini hanya menyalin dan menampilkannya.<br />
+          Panduan lengkap ada di README.</p>
+      </div>
+      <div id="noPreview" class="empty hidden">
+        <h1>Pratinjau tidak tersedia</h1>
+        <p class="muted">File ini tidak berisi JPEG pratinjau (misalnya HEIF). File tetap tersimpan.</p>
+      </div>
+      <div class="viewer-hud">
+        <span id="zoomLabel">Fit</span>
+        <button id="btnFit" class="btn tiny" title="Pas layar (F)">Fit</button>
+        <button id="btn100" class="btn tiny" title="Ukuran asli 100% (1)">100%</button>
+      </div>
+      <div id="counter" class="counter"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <h2 id="photoName">—</h2>
+        <div id="badges" class="badges"></div>
+        <dl id="exif" class="exif"></dl>
+        <div class="row">
+          <button id="btnReveal" class="btn tiny ghost" disabled>Tampilkan di folder</button>
+        </div>
+      </div>
+      <div class="panel log-panel">
+        <h3>Aktivitas</h3>
+        <ul id="log" class="log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="filmstrip-wrap">
+    <div id="filmstrip" class="filmstrip"></div>
+  </footer>
+
+  <div id="settingsDlg" class="modal hidden">
+  <div class="dlg">
+    <form id="settingsForm" novalidate>
+      <h2>Pengaturan</h2>
+      <div class="grid">
+        <label class="wide">Folder simpan
+          <span class="folder-row"><input name="save_dir" required /><button type="button" id="btnPick" class="btn tiny">Pilih…</button></span>
+        </label>
+        <label class="check wide"><input name="date_subfolder" type="checkbox" /> Buat subfolder per tanggal (YYYY-MM-DD)</label>
+        <label class="wide">File yang disalin
+          <select name="file_mode">
+            <option value="all">JPEG + RAW</option>
+            <option value="jpeg">JPEG saja (lebih cepat, RAW tetap di kartu)</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted small">Setiap foto yang dijepret disalin dari kamera ke folder ini lewat kabel USB.
+        Kamera tidak dikendalikan: semua pengaturan dan tombol shutter tetap di kamera.
+        Sony mode PC Remote selalu menyalin semua file, karena foto hanya tersimpan di komputer.</p>
+      <div class="dlg-actions">
+        <button type="button" id="btnCancel" class="btn ghost">Batal</button>
+        <button type="submit" id="btnSave" class="btn primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
