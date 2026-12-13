@@ -43,11 +43,11 @@ secara real-time, tanpa Wi-Fi, tanpa FTP, tanpa ribet.
 |---|:---:|:---:|---|
 | Canon EOS R5 | ✅ | ⏳ | Dites langsung |
 | Canon EOS R6 Mark II | ✅ | ⏳ | JPEG & RAW+JPEG lancar (v0.1.3+) |
-| Sony a6000 | 🧪 | ⏳ | Sedang diuji, termasuk jepret beruntun |
+| Sony a6000 | ✅ | ⏳ | Mode PC Remote, termasuk jepret beruntun (v0.1.6+) |
 | Canon EOS lain (R, RP, R6, R7, R8, 5D IV, 90D, …) | 🟡 | 🟡 | Protokol sama dengan R5, seharusnya jalan |
 | Nikon, Fujifilm, Lumix, Sony lain | 🟡 | 🟡 | Lewat PTP standar, belum dites |
 
-✅ sudah dites · 🧪 sedang diuji · 🟡 seharusnya jalan, belum dites · ⏳ build ada, belum dites
+✅ sudah dites · 🟡 seharusnya jalan, belum dites · ⏳ build ada, belum dites
 
 Punya kamera lain dan sudah coba? Kabari hasilnya (sertakan file log, lihat di bawah).
 
