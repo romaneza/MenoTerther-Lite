@@ -1,0 +1,47 @@
+name: Release (GitHub Releases)
+
+# Rilis otomatis: ubah versi di src-tauri/tauri.conf.json, tulis catatan rilis
+# di RELEASE_NOTES.md, lalu push/merge ke main. Bisa juga dijalankan manual dari tab Actions.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths: ["RELEASE_NOTES.md"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: MenoTether-lite-*
+          path: dist
+      - name: Kumpulkan installer
+        id: files
+        run: |
+          VER=$(jq -r .version src-tauri/tauri.conf.json)
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          mkdir -p out
+          find dist -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.msi' \) -exec cp {} out/ \;
+          ls -la out
+          test -n "$(ls out/*.dmg)" && test -n "$(ls out/*.exe)"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.files.outputs.version }}
+          name: MenoTether lite v${{ steps.files.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          body_path: RELEASE_NOTES.md
+          make_latest: true
+          files: out/*

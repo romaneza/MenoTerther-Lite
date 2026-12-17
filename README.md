@@ -53,13 +53,14 @@ Punya kamera lain dan sudah coba? Kabari hasilnya (sertakan file log, lihat di b
 
 ## ⬇️ Download
 
-Installer dibuat otomatis oleh GitHub Actions setiap ada perubahan:
+Unduh installer versi terbaru di halaman **[Releases](../../releases/latest)**:
 
-1. Buka tab **[Actions](../../actions)** dan pilih run terbaru yang centang hijau ✅.
-2. Scroll ke bagian **Artifacts**, lalu unduh:
-   - **`MenoTether-lite-macos-latest`**: berisi file `.dmg` (Universal: Intel & Apple Silicon).
-   - **`MenoTether-lite-windows-latest`**: berisi installer `.exe` dan `.msi`.
-3. Ekstrak zip-nya, lalu install.
+- **macOS** (10.15 Catalina ke atas, Intel & Apple Silicon): file `.dmg`.
+- **Windows** 10/11: installer `-setup.exe` (atau `.msi`).
+
+Build terbaru dari setiap perubahan tetap tersedia di tab **[Actions](../../actions)** (bagian **Artifacts**).
+Untuk rilis baru: naikkan `version` di `src-tauri/tauri.conf.json`, tulis `RELEASE_NOTES.md`, lalu merge ke
+`main`; workflow **Release** akan build dan menerbitkannya otomatis.
 
 **macOS:** karena aplikasi belum ditandatangani Apple, saat pertama kali dibuka klik kanan ikon aplikasi →
 **Open** → **Open**. Cukup sekali.
